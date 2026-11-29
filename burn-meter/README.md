@@ -18,8 +18,8 @@ A usage meter for Claude Code, drawn above the prompt: a fire bar on the left an
 ## Install
 
 ```
-/plugin marketplace add mirfan899/claude-mods
-/plugin install burn-meter@claude-mods
+/plugin marketplace add mirfan899/burn-usage
+/plugin install burn-meter@burn-usage
 ```
 
 Then run `/reload-plugins`. The plan-limit rows appear on a subscription, after the first reply reports them.

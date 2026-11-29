@@ -8,9 +8,9 @@
     "name": "mirfan899",
     "url": "https://github.com/mirfan899"
   },
-  "homepage": "https://github.com/mirfan899/claude-mods/tree/main/burn-meter",
-  "repository": "https://github.com/mirfan899/claude-mods",
+  "homepage": "https://github.com/mirfan899/burn-usage/tree/main/burn-meter",
+  "repository": "https://github.com/mirfan899/burn-usage",
   "displayName": "Burn Meter (Deck style)",
   "icon": "./.claude-plugin/icon.png",
-  "documentationUrl": "https://github.com/mirfan899/claude-mods/blob/main/burn-meter/README.md"
+  "documentationUrl": "https://github.com/mirfan899/burn-usage/blob/main/burn-meter/README.md"
 }

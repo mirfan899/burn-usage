@@ -1,4 +1,4 @@
-# claude-mods
+# burn-usage
 
 Claude Code mods. They only read what the engine reports about the session; none makes network requests or starts processes.
 
@@ -13,10 +13,10 @@ Claude Code mods. They only read what the engine reports about the session; none
 In a Claude Code session:
 
 ```
-/plugin marketplace add mirfan899/claude-mods
-/plugin install burn-meter@claude-mods
-/plugin install usage-meter@claude-mods
-/plugin install swarm@claude-mods
+/plugin marketplace add mirfan899/burn-usage
+/plugin install burn-meter@burn-usage
+/plugin install usage-meter@burn-usage
+/plugin install swarm@burn-usage
 ```
 
 Then run `/reload-plugins`, or start a new session.
