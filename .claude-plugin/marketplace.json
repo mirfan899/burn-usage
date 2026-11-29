@@ -1,6 +1,6 @@
 {
   "name": "burn-usage",
-  "description": "Claude Code mods: a Deck-style usage meter, and OneWave AI's swarm map of running agents",
+  "description": "Claude Code mods: a Deck-style usage meter and a plan-limit meter",
   "owner": {
     "name": "mirfan899",
     "url": "https://github.com/mirfan899"
@@ -15,11 +15,6 @@
       "name": "usage-meter",
       "source": "./usage-meter",
       "description": "A band above the prompt with the 5-hour and weekly plan limits, context fill and estimated cost; toasts at 80% and 95%"
-    },
-    {
-      "name": "swarm",
-      "source": "./swarm",
-      "description": "Mission control for subagents and agent teams: who is running, what each is doing, who spawned whom (by OneWave AI, MIT)"
     }
   ]
 }
