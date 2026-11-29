@@ -26,6 +26,7 @@ const turns = atom({ plugin: 'burn-usage', key: 'turns' } as const, [] as number
 const turnStart = atom({ plugin: 'burn-usage', key: 'turnStart' } as const, 0)
 const tickAt = atom({ plugin: 'burn-usage', key: 'tickAt' } as const, 0)
 const history = atom({ plugin: 'burn-usage', key: 'history' } as const, [] as Sample[])
+const lastModel = atom({ plugin: 'burn-usage', key: 'lastModel' } as const, '')
 
 const GOLD = '#c2a87e'
 // Deck's colors for a solid row: the bar's fill, the text on it, the empty track and its text.
@@ -260,7 +261,10 @@ export const register: Register = on => {
   on('turn.complete', async ($, e, next) => {
     const done = await next(e)
     const usage = done.usage
-    if (usage) await update($, models, m => tallyTurn(m, usage))
+    if (usage) {
+      await update($, models, m => tallyTurn(m, usage))
+      await update($, lastModel, () => usage.model)
+    }
     await readCost($).catch(() => undefined)
     const usd = (await $.session.usage()).cost?.usd ?? 0
     const spent = Math.max(0, usd - (await read($, turnStart)))
@@ -364,7 +368,7 @@ export const register: Register = on => {
       return row(key, glyph, c.fill, label, text, Math.min(100, p), c, resets ? `in ${clockLeft(resets, wallNow)}` : '')
     }
     const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
-    const modelRows = modelShares(await read($, models), cols >= 110 ? 3 : 2)
+    const modelRows = modelShares(await read($, models), cols >= 110 ? 3 : 2, await read($, lastModel))
 
     if (hasFire) {
       bandId = e.requestId

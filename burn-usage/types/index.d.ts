@@ -29,6 +29,6 @@ export type ModelTally = { input: number; output: number; turns: number }
 
 declare module 'claude-code' {
   interface PluginState {
-    'burn-usage': { burn: Burn; isHidden: boolean; fired: number[]; turns: number[]; turnStart: number; models: Record<string, ModelTally>; history: Sample[]; tickAt: number }
+    'burn-usage': { burn: Burn; isHidden: boolean; fired: number[]; turns: number[]; turnStart: number; models: Record<string, ModelTally>; history: Sample[]; tickAt: number; lastModel: string }
   }
 }

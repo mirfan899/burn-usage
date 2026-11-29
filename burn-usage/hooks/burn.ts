@@ -279,12 +279,14 @@ export const modelsCompact = (models: Readonly<Record<string, Tally>>, max = 2) 
 export const family = (id: string) => (/opus/i.test(id) ? 'opus' : /sonnet/i.test(id) ? 'sonnet' : /haiku/i.test(id) ? 'haiku' : 'other')
 
 /** One row for each of the busiest models: its name, family, share of all tokens (0..1) and tokens in and out. */
-export const modelShares = (models: Readonly<Record<string, Tally>>, max = 2) => {
+export const modelShares = (models: Readonly<Record<string, Tally>>, max = 2, current = '') => {
   const all = Object.entries(models)
   const total = all.reduce((n, [, t]) => n + t.input + t.output, 0)
-  return all
-    .sort((a, b) => b[1].input + b[1].output - (a[1].input + a[1].output))
-    .slice(0, max)
+  const sorted = all.sort((a, b) => b[1].input + b[1].output - (a[1].input + a[1].output))
+  const top = sorted.slice(0, max)
+  // the model answering now always gets a row: it replaces the last one when it is not among the busiest
+  const now = current && !top.some(([id]) => id === current) ? sorted.find(([id]) => id === current) : undefined
+  return (now ? [...top.slice(0, Math.max(0, max - 1)), now] : top)
     .map(([id, t]) => ({
       name: modelName(id),
       family: family(id),

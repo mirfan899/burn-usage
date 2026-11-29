@@ -1,8 +1,16 @@
 import { describe, expect, test } from 'claude-code/testing'
 
-import { FIRE_ROWS, barText, bracket, burnt, compare, crossed, fireCells, heat, lifetimeDelta, modelName, modelsLine, money, pct, resetsIn, tallyTurn, tokenCount, tween, windows } from '../hooks/burn'
+import { FIRE_ROWS, barText, bracket, burnt, compare, crossed, fireCells, heat, lifetimeDelta, modelName, modelShares, modelsLine, money, pct, resetsIn, tallyTurn, tokenCount, tween, windows } from '../hooks/burn'
 
 describe('burn math', () => {
+  test('the model answering now always gets a row', async () => {
+    const t = (input: number) => ({ input, output: 0, turns: 1 })
+    const models = { 'claude-sonnet-5-5': t(5_000_000), 'claude-haiku-5-5': t(900_000), 'claude-opus-5-5': t(20_000) }
+    expect(modelShares(models, 2).map(r => r.name)).toEqual(['sonnet 5.5', 'haiku 5.5'])
+    expect(modelShares(models, 2, 'claude-opus-5-5').map(r => r.name)).toEqual(['sonnet 5.5', 'opus 5.5'])
+    expect(modelShares(models, 2, 'claude-sonnet-5-5').map(r => r.name)).toEqual(['sonnet 5.5', 'haiku 5.5'])
+  })
+
   test('money formats cents and fractions of a cent', async () => {
     expect(money(0)).toBe('$0.00')
     expect(money(12.345)).toBe('$12.35')
