@@ -4,7 +4,7 @@ import type { EngineInterface, Register } from 'claude-code'
 import type { Burn, ModelTally, Sample } from '../types'
 import { FIRE_ROWS, THINGS, barText, compare, crossed, fireCells, heat, lifetimeDelta, modelShares, modelsLine, money, pct, burnPerMs, pace, fmtDur, fmtK, clockLeft, countdown, projection, rate, rateText, resetsIn, shortIn, tallyTurn, tokenCount, tween, windows } from './burn'
 
-const burn = atom({ plugin: 'burn-meter', key: 'burn' } as const, {
+const burn = atom({ plugin: 'burn-usage', key: 'burn' } as const, {
   shown: 0,
   target: 0,
   isDemo: false,
@@ -19,13 +19,13 @@ const burn = atom({ plugin: 'burn-meter', key: 'burn' } as const, {
   ctxTokens: -1,
   ctxWindow: -1,
 } as Burn)
-const isHidden = atom({ plugin: 'burn-meter', key: 'isHidden' } as const, false)
-const fired = atom({ plugin: 'burn-meter', key: 'fired' } as const, [] as number[])
-const models = atom({ plugin: 'burn-meter', key: 'models' } as const, {} as Record<string, ModelTally>)
-const turns = atom({ plugin: 'burn-meter', key: 'turns' } as const, [] as number[])
-const turnStart = atom({ plugin: 'burn-meter', key: 'turnStart' } as const, 0)
-const tickAt = atom({ plugin: 'burn-meter', key: 'tickAt' } as const, 0)
-const history = atom({ plugin: 'burn-meter', key: 'history' } as const, [] as Sample[])
+const isHidden = atom({ plugin: 'burn-usage', key: 'isHidden' } as const, false)
+const fired = atom({ plugin: 'burn-usage', key: 'fired' } as const, [] as number[])
+const models = atom({ plugin: 'burn-usage', key: 'models' } as const, {} as Record<string, ModelTally>)
+const turns = atom({ plugin: 'burn-usage', key: 'turns' } as const, [] as number[])
+const turnStart = atom({ plugin: 'burn-usage', key: 'turnStart' } as const, 0)
+const tickAt = atom({ plugin: 'burn-usage', key: 'tickAt' } as const, 0)
+const history = atom({ plugin: 'burn-usage', key: 'history' } as const, [] as Sample[])
 
 const GOLD = '#c2a87e'
 // Deck's colors for a solid row: the bar's fill, the text on it, the empty track and its text.

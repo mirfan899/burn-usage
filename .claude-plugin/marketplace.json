@@ -7,8 +7,8 @@
   },
   "plugins": [
     {
-      "name": "burn-meter",
-      "source": "./burn-meter",
+      "name": "burn-usage",
+      "source": "./burn-usage",
       "description": "Usage meter in Deck's style: Context, Session, Weekly and per-model usage beside the fuse; no cost (a modified OneWave AI burn-meter, MIT)"
     },
     {

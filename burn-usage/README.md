@@ -1,4 +1,4 @@
-# burn-meter (Deck style)
+# burn-usage (Deck style)
 
 A usage meter for Claude Code, drawn above the prompt: a fire bar on the left and, on the right, your usage in the look of the Deck mod.
 
@@ -19,7 +19,7 @@ A usage meter for Claude Code, drawn above the prompt: a fire bar on the left an
 
 ```
 /plugin marketplace add mirfan899/burn-usage
-/plugin install burn-meter@burn-usage
+/plugin install burn-usage@burn-usage
 ```
 
 Then run `/reload-plugins`. The plan-limit rows appear on a subscription, after the first reply reports them.
