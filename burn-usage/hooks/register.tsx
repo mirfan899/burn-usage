@@ -387,7 +387,7 @@ export const register: Register = on => {
             ? row('ctx', '●', MUTED, 'Context', 'no reading yet', 0, PURPLE, '')
             : row(
                 'ctx',
-                b.ctx >= 85 ? '!' : b.ctx >= 60 ? '◑' : '●',
+                b.ctx >= 85 ? '!' : '○◔◑◕●'.charAt(Math.min(4, Math.floor((b.ctx + 12.5) / 25))), // the circle fills as the context does
                 (b.ctx >= 85 ? HOT : b.ctx >= 60 ? WARN : PURPLE).fill,
                 'Context',
                 `${fmtK(b.ctxTokens)} / ${fmtK(b.ctxWindow)}${b.ctx >= 60 ? ' · /compact' : ''}`,

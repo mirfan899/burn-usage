@@ -3,7 +3,7 @@
 A usage meter for Claude Code, drawn above the prompt: a fire bar on the left and, on the right, your usage in the look of the Deck mod.
 
 ```
- Context        ● 124k / 1M                         12%
+ Context        ○ 124k / 1M                         12%
  Session · 5h   ◔ 5h · 31% · ~52% at reset   in 2:14:09
  Weekly · 7d    ◑ 7d · 64% used           in 3d 5h 12m
  Sonnet 5.5     ● 46.2M in · 121k out              74%
