@@ -279,6 +279,9 @@ export const modelsCompact = (models: Readonly<Record<string, Tally>>, max = 2) 
 export const family = (id: string) => (/opus/i.test(id) ? 'opus' : /sonnet/i.test(id) ? 'sonnet' : /haiku/i.test(id) ? 'haiku' : 'other')
 
 /** One row for each of the busiest models: its name, family, share of all tokens (0..1) and tokens in and out. */
+/** A circle that fills with a percentage: ○ ◔ ◑ ◕ ●. */
+export const phase = (p: number) => '○◔◑◕●'.charAt(Math.min(4, Math.max(0, Math.floor((p + 12.5) / 25))))
+
 export const modelShares = (models: Readonly<Record<string, Tally>>, max = 2, current = '') => {
   const all = Object.entries(models)
   const total = all.reduce((n, [, t]) => n + t.input + t.output, 0)

@@ -2,7 +2,7 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
 import type { Burn, ModelTally, Sample } from '../types'
-import { FIRE_ROWS, THINGS, barText, compare, crossed, fireCells, heat, lifetimeDelta, modelShares, modelsLine, money, pct, burnPerMs, pace, fmtDur, fmtK, clockLeft, countdown, projection, rate, rateText, resetsIn, shortIn, tallyTurn, tokenCount, tween, windows } from './burn'
+import { FIRE_ROWS, THINGS, barText, compare, crossed, fireCells, heat, lifetimeDelta, modelShares, modelsLine, phase, money, pct, burnPerMs, pace, fmtDur, fmtK, clockLeft, countdown, projection, rate, rateText, resetsIn, shortIn, tallyTurn, tokenCount, tween, windows } from './burn'
 
 const burn = atom({ plugin: 'burn-usage', key: 'burn' } as const, {
   shown: 0,
@@ -368,7 +368,8 @@ export const register: Register = on => {
       return row(key, glyph, c.fill, label, text, Math.min(100, p), c, resets ? `in ${clockLeft(resets, wallNow)}` : '')
     }
     const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
-    const modelRows = modelShares(await read($, models), cols >= 110 ? 3 : 2, await read($, lastModel))
+    // only the model of this session's latest reply (the busiest one before the first reply)
+    const modelRows = modelShares(await read($, models), 1, await read($, lastModel))
 
     if (hasFire) {
       bandId = e.requestId
@@ -391,7 +392,7 @@ export const register: Register = on => {
             ? row('ctx', '●', MUTED, 'Context', 'no reading yet', 0, PURPLE, '')
             : row(
                 'ctx',
-                b.ctx >= 85 ? '!' : '○◔◑◕●'.charAt(Math.min(4, Math.floor((b.ctx + 12.5) / 25))), // the circle fills as the context does
+                b.ctx >= 85 ? '!' : phase(b.ctx), // the circle fills as the context does
                 (b.ctx >= 85 ? HOT : b.ctx >= 60 ? WARN : PURPLE).fill,
                 'Context',
                 `${fmtK(b.ctxTokens)} / ${fmtK(b.ctxWindow)}${b.ctx >= 60 ? ' · /compact' : ''}`,
@@ -407,7 +408,7 @@ export const register: Register = on => {
             : modelRows.map(m =>
                 row(
                   m.name,
-                  '●',
+                  phase(m.share * 100),
                   (TIER[m.family] ?? OK).fill,
                   cap(m.name),
                   `${tokenCount(m.input)} in · ${tokenCount(m.output)} out`,

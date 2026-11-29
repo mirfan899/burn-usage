@@ -10,7 +10,7 @@ A usage meter for Claude Code, drawn above the prompt: a fire bar on the left an
 ```
 
 - **Context, Session, Weekly** (and the weekly **Opus** limit when your account has one): one solid bar each, with the label in front, a short text in the bar, and the percentage or reset countdown on the right.
-- **Per-model usage:** one row for each model, coloured haiku green, sonnet violet and opus amber. The bar is that model's share of the tokens, with tokens in and out.
+- **Current model:** one row for the model answering now, coloured haiku green, sonnet violet and opus amber. The bar and its circle show that model's share of this session's tokens, with tokens in and out.
 - **Pace:** when there is enough history, a limit shows where it will land at reset (`~52% at reset`) or when it will run out (`out in ~1h20m`). Colours go amber at 50% and red at 80% (context: 60% and 85%).
 - **No cost.** The band shows plan usage only, and there are no spend toasts.
 - `/burn` still opens the original panel and `/burn demo` shows a demo.

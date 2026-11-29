@@ -1,8 +1,19 @@
 import { describe, expect, test } from 'claude-code/testing'
 
-import { FIRE_ROWS, barText, bracket, burnt, compare, crossed, fireCells, heat, lifetimeDelta, modelName, modelShares, modelsLine, money, pct, resetsIn, tallyTurn, tokenCount, tween, windows } from '../hooks/burn'
+import { FIRE_ROWS, barText, bracket, burnt, compare, crossed, fireCells, heat, lifetimeDelta, modelName, modelShares, modelsLine, phase, money, pct, resetsIn, tallyTurn, tokenCount, tween, windows } from '../hooks/burn'
 
 describe('burn math', () => {
+  test('the circle fills with the percentage', async () => {
+    expect([0, 10, 20, 50, 70, 90, 100].map(phase).join('')).toBe('○○◔◑◕●●')
+  })
+
+  test('one row: the model answering now', async () => {
+    const t = (input: number) => ({ input, output: 0, turns: 1 })
+    const models = { 'claude-sonnet-5-5': t(5_000_000), 'claude-opus-5-5': t(20_000) }
+    expect(modelShares(models, 1, 'claude-opus-5-5').map(r => r.name)).toEqual(['opus 5.5'])
+    expect(modelShares(models, 1).map(r => r.name)).toEqual(['sonnet 5.5'])
+  })
+
   test('the model answering now always gets a row', async () => {
     const t = (input: number) => ({ input, output: 0, turns: 1 })
     const models = { 'claude-sonnet-5-5': t(5_000_000), 'claude-haiku-5-5': t(900_000), 'claude-opus-5-5': t(20_000) }
