@@ -14,7 +14,6 @@ In a Claude Code session:
 ```
 /plugin marketplace add mirfan899/burn-usage
 /plugin install burn-usage@burn-usage
-/plugin install usage-meter@burn-usage
 ```
 
 Then run `/reload-plugins`, or start a new session.
