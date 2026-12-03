@@ -363,9 +363,9 @@ export const register: Register = on => {
       const toReset = at && !out && at.atReset >= p + 1 ? `~${Math.round(at.atReset)}% at reset` : ''
       const state = p >= 80 ? 'hot' : p >= 50 || (out && p >= 40) ? 'warn' : 'ok'
       const c = state === 'hot' ? HOT : state === 'warn' ? WARN : OK
-      const text = `${tag} · ${Math.round(p)}%${out || toReset ? ` · ${out || toReset}` : ' used'}`
+      const text = `${tag}${out || toReset ? ` · ${out || toReset}` : ' used'}`
       const glyph = state === 'hot' ? '!' : state === 'warn' ? '◑' : '◔' // Deck's own icons
-      return row(key, glyph, c.fill, label, text, Math.min(100, p), c, resets ? `in ${clockLeft(resets, wallNow)}` : '')
+      return row(key, glyph, c.fill, label, text, Math.min(100, p), c, '')
     }
     const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
     // only the model of this session's latest reply (the busiest one before the first reply)

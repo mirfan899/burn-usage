@@ -26,21 +26,6 @@ A usage meter for Claude Code, drawn above the prompt: a fire bar on the left an
 
 Then run `/reload-plugins`. The plan-limit rows show only on a subscription, after the first reply reports them.
 
-### Antigravity CLI (`agy`)
-
-`agy` renders custom meters via its `statusLine` setting (`agy/statusline.py`, Python 3.10+ stdlib only, zero external packages). From a clone of this repo:
-
-```bash
-python burn-usage/agy/install.py
-```
-
-Or register it interactively inside `agy` with:
-
-```text
-/statusline python "/path/to/burn-usage/agy/statusline.py"
-```
-
-Preview the output anytime with `python burn-usage/agy/statusline.py --demo`. Pass `--replace-default` to `install.py` to replace `agy`'s built-in status line instead of stacking below it, or `--uninstall` to remove it.
 
 ## Font
 

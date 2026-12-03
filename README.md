@@ -20,15 +20,6 @@ In a Claude Code session:
 
 Then run `/reload-plugins`, or start a new session.
 
-### Antigravity CLI (`agy`)
-
-For `burn-usage` in `agy`, run the statusLine installer from a local clone (`Python 3.10+`, stdlib only):
-
-```bash
-python burn-usage/agy/install.py
-```
-
-See [burn-usage/README.md](burn-usage/README.md) for `--demo`, `--replace-default`, and `--uninstall` options.
 
 ## Notes
 
