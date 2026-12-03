@@ -35,12 +35,6 @@ The icons are the characters Deck itself uses (`● ◔ ◑ !`). `◔` and `◑`
 
 The fuse, the lifetime tally and the `/burn` panel are theirs, unchanged. What changed: the right-hand side of the band now shows usage rows in Deck's style (it showed the money and a burrito comparison), the weekly Opus window and context tokens are read, and the pace maths and the ticking countdown follow Deck's.
 
-## Credits and licences
-
-- The burn meter is by [OneWave AI](https://github.com/OneWave-AI/claude-code-mods/tree/main/burn-meter), MIT. Their licence is in `LICENSE`.
-- The row design, colours, thresholds, wording and pace maths follow the [Deck mod](https://github.com/nvr0x5/claude-deck) by nvr0x5, MIT. Its licence is in `DECK-LICENSE`.
-- The modifications are by mirfan899, also MIT.
-
 A mod is code that runs inside Claude Code with your permissions and is not sandboxed. Read it before you install it. This one reads only what the engine reports about the session, makes no network requests and starts no processes.
 
 An unofficial, independent project, not affiliated with Anthropic.
