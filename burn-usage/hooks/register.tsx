@@ -402,7 +402,6 @@ export const register: Register = on => {
               )}
           {limitRow('5h', 'Session · 5h', '5h', b.session, b.sessionResets, 's')}
           {limitRow('7d', 'Weekly · 7d', '7d', b.week, b.weekResets, 'w')}
-          {b.opus >= 0 ? limitRow('opus', 'Weekly · Opus', 'Opus', b.opus, b.opusResets, null) : null}
           {modelRows.length === 0
             ? row('none', '●', MUTED, 'Models', 'no turns yet', 0, OK, '')
             : modelRows.map(m =>
