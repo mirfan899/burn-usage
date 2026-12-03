@@ -320,7 +320,7 @@ export const register: Register = on => {
     const color = level > 0.75 ? RED : level > 0.45 ? ORANGE : GOLD
     const isRolling = b.shown !== b.target
     const W = Math.max(24, Math.min(48, Math.floor((cols - 20) * 0.35)))
-    const bar = Math.max(12, Math.min(160, cols - 12 - (2 + LABEL_W + W + 2 + RIGHT_W) - 4))
+    const bar = Math.max(12, Math.min(160, cols - 8 - (2 + LABEL_W + W + 2 + RIGHT_W)))
     const which = Math.floor(now / 6000) % THINGS.length
     const hist = await read($, history)
     const wallNow = Date.now()
