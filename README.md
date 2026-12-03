@@ -1,6 +1,6 @@
 # burn-usage
 
-![burn-usage preview](burn-usage/assets/preview.gif)
+![burn-usage preview](burn-usage/assets/preview-v2.gif)
 
 Claude Code mods. They only read what the engine reports about the session; none makes network requests or starts processes.
 

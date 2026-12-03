@@ -2,7 +2,7 @@
 
 A usage meter for Claude Code, drawn above the prompt: a fire bar on the left and, on the right, your usage in the look of the Deck mod.
 
-![burn-usage preview](assets/preview.gif)
+![burn-usage preview](assets/preview-v2.gif)
 
 ```
  Context        ○ 124k / 1M                         12%
