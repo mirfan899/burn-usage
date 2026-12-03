@@ -414,7 +414,7 @@ export const register: Register = on => {
                   `${tokenCount(m.input)} in · ${tokenCount(m.output)} out`,
                   m.share * 100,
                   TIER[m.family] ?? OK,
-                  pct(m.share * 100),
+                  '',
                 ),
               )}
         </Box>
