@@ -379,6 +379,15 @@ export const register: Register = on => {
     return (
       <Box gap={2} alignItems="flex-end">
         <Box flexDirection="column">
+          <Text color={color} bold>{b.isDemo ? 'DEMO' : 'USAGE'}</Text>
+                    <Button key="hide" label="hide" plain onPress={() => void update($, isHidden, () => true)} />
+        </Box>
+        {hasFire ? (
+          <Raster key="fire" columns={bar} rows={FIRE_ROWS} cells={fireCells(bar, level, level, now / 1000)} />
+        ) : (
+          <Text color={color}>{barText(bar, level)}</Text>
+        )}
+        <Box flexDirection="column">
           {b.ctx < 0 || b.ctxTokens < 0
             ? row('ctx', '●', MUTED, 'Context', 'no reading yet', 0, PURPLE, '')
             : row(
@@ -408,15 +417,6 @@ export const register: Register = on => {
                   '',
                 ),
               )}
-        </Box>
-        {hasFire ? (
-          <Raster key="fire" columns={bar} rows={FIRE_ROWS} cells={fireCells(bar, level, level, now / 1000)} />
-        ) : (
-          <Text color={color}>{barText(bar, level)}</Text>
-        )}
-        <Box flexDirection="column">
-          <Text color={color} bold>{b.isDemo ? 'DEMO' : 'USAGE'}</Text>
-                    <Button key="hide" label="hide" plain onPress={() => void update($, isHidden, () => true)} />
         </Box>
       </Box>
     )
