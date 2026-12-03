@@ -398,7 +398,7 @@ export const register: Register = on => {
                 `${fmtK(b.ctxTokens)} / ${fmtK(b.ctxWindow)}${b.ctx >= 60 ? ' · /compact' : ''}`,
                 b.ctx,
                 b.ctx >= 85 ? HOT : b.ctx >= 60 ? WARN : PURPLE,
-                `${Math.round(b.ctx)}%`,
+                '',
               )}
           {limitRow('5h', 'Session · 5h', '5h', b.session, b.sessionResets, 's')}
           {limitRow('7d', 'Weekly · 7d', '7d', b.week, b.weekResets, 'w')}
