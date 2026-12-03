@@ -1,6 +1,6 @@
 {
   "name": "burn-usage",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Usage meter above the prompt in Deck's style: Context, Session, Weekly and per-model usage beside OneWave AI's fuse. No cost shown.",
   "types": "./types/index.d.ts",
   "license": "MIT",
